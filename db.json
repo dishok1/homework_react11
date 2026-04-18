@@ -1,0 +1,11 @@
+{
+  "todos": [],
+  "auth": {
+    "isLogged": false
+  },
+  "user": {
+    "email": "test@test.com",
+    "name": "Dima"
+  },
+  "$schema": "./node_modules/json-server/schema.json"
+}
