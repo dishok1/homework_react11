@@ -9,7 +9,8 @@ const ToDo = lazy(() => import("./components/ToDo/ToDo"));
 const About = lazy(() => import("./pages/About"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 const ErrorPage = lazy(() => import("./pages/ErrorPage"));
-const Login = lazy(() => import("./pages/Login/Login")); // 1. Додали імпорт Login
+const Login = lazy(() => import("./pages/Login/Login"));
+const Registration = lazy(() => import("./pages/Registration/Registration"));
 
 function App() {
   const [isAuthenticated, setIsAuthenticated] = useState(null);
@@ -21,7 +22,7 @@ function App() {
         return res.json();
       })
       .then((data) => {
-        setIsAuthenticated(data.isLogged); 
+        setIsAuthenticated(data.isLogged);
       })
       .catch(() => {
         console.log("Помилка авторизації, ставимо false");
@@ -36,20 +37,30 @@ function App() {
   return (
     <Suspense fallback={<Loader />}>
       <Routes>
-       
-        <Route path="/" element={
-          <Layout 
-            isAuthenticated={isAuthenticated} 
-            setIsAuthenticated={setIsAuthenticated} 
-          />
-        }>
+        <Route
+          path="/"
+          element={
+            <Layout
+              isAuthenticated={isAuthenticated}
+              setIsAuthenticated={setIsAuthenticated}
+            />
+          }
+        >
           <Route index element={<Home />} />
-          
-          <Route path="login" element={<Login onLogin={setIsAuthenticated} />} />
-          
+
+          <Route
+            path="login"
+            element={<Login onLogin={setIsAuthenticated} />}
+          />
+          <Route
+            path="registration"
+            element={
+              isAuthenticated ? <Navigate to="/" replace /> : <Registration />
+            }
+          />
           <Route path="error-page" element={<ErrorPage />} />
           <Route path="not-found-page" element={<NotFound />} />
-          
+
           <Route element={<PrivateRoute isAllowed={isAuthenticated} />}>
             <Route path="todo-list" element={<ToDo />} />
             <Route path="todo-list/:id" element={<ToDo />} />
